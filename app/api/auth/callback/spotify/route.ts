@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { spotifyRedirectUriFromRequest } from "@/lib/spotifyRedirectUri";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const clientId = process.env.SPOTIFY_CLIENT_ID;
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
-  const redirectUri = process.env.SPOTIFY_REDIRECT_URI;
+  const redirectUri = spotifyRedirectUriFromRequest(request);
 
-  if (!code || !clientId || !clientSecret || !redirectUri) {
+  if (!code || !clientId || !clientSecret) {
     return NextResponse.json(
       { error: "Missing required parameters for Spotify authentication." },
       { status: 400 }

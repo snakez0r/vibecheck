@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
+import { spotifyRedirectUriFromRequest } from "@/lib/spotifyRedirectUri";
 
-export async function GET() {
+export async function GET(request: Request) {
   const clientId = process.env.SPOTIFY_CLIENT_ID;
-  const redirectUri = process.env.SPOTIFY_REDIRECT_URI;
+  const redirectUri = spotifyRedirectUriFromRequest(request);
 
-  if (!clientId || !redirectUri) {
+  if (!clientId) {
     return NextResponse.json(
-      { error: "Missing Spotify client ID or redirect URI in environment." },
+      { error: "Missing Spotify client ID in environment." },
       { status: 500 }
     );
   }
